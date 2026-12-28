@@ -1,3 +1,4 @@
+
 import streamlit as st
 from summary import generate_answer
 
@@ -24,7 +25,7 @@ with st.sidebar:
     st.divider()
     st.info("Powered by Generative AI and RAG")
 
-# User question
+# Question Answering
 st.divider()
 st.header("Ask Your Study Question")
 
@@ -33,10 +34,8 @@ query = st.text_input(
     placeholder="What is image processing?"
 )
 
-# Generate answer
 if st.button("Generate Answer"):
     if query.strip():
-
         with st.spinner("Generating your answer..."):
             try:
                 answer = generate_answer(query)
@@ -45,11 +44,10 @@ if st.button("Generate Answer"):
 
             except Exception as e:
                 st.error(f"Error: {e}")
-
     else:
         st.warning("Please enter a question.")
 
-        # ELI10 Feature
+# Explain Like I'm 10
 st.divider()
 st.header("🧒 Explain Like I'm 10")
 
@@ -60,12 +58,12 @@ eli10_query = st.text_input(
 
 if st.button("Explain Simply"):
     if eli10_query.strip():
-
         with st.spinner("Preparing a simple explanation..."):
             try:
                 eli10_answer = generate_answer(
                     "Explain this topic in very simple language, "
-                    "like explaining it to a 10-year-old: " + eli10_query
+                    "like explaining it to a 10-year-old: "
+                    + eli10_query
                 )
 
                 st.subheader("Simple Explanation")
@@ -73,11 +71,10 @@ if st.button("Explain Simply"):
 
             except Exception as e:
                 st.error(f"Error: {e}")
-
     else:
         st.warning("Please enter a topic.")
 
-        # Flashcard Generation
+# Flashcard Generator
 st.divider()
 st.header("🃏 Flashcard Generator")
 
@@ -88,20 +85,54 @@ flashcard_topic = st.text_input(
 
 if st.button("Generate Flashcards"):
     if flashcard_topic.strip():
-
         with st.spinner("Creating flashcards..."):
             try:
                 flashcards = generate_answer(
-                    "Create 5 study flashcards about " + flashcard_topic +
-                    " using the study material. Format each as "
-                    "Question: and Answer:. Keep answers short."
+                    "Create 5 study flashcards about "
+                    + flashcard_topic +
+                    " using the study material. "
+                    "Format each as Question: and Answer:. "
+                    "Keep answers short. Use plain text."
                 )
 
                 st.subheader("Your Flashcards")
-                st.write(flashcards)
+                st.markdown(flashcards)
 
             except Exception as e:
                 st.error(f"Error: {e}")
+    else:
+        st.warning("Please enter a topic.")
 
+# MCQ Quiz Generator
+st.divider()
+st.header("📝 MCQ Quiz Generator")
+
+quiz_topic = st.text_input(
+    "Enter a topic for MCQs:",
+    placeholder="Image Processing",
+    key="quiz_topic"
+)
+
+if st.button("Generate MCQ Quiz"):
+    if quiz_topic.strip():
+        with st.spinner("Generating MCQs..."):
+            try:
+                quiz = generate_answer(
+                    "Create 5 multiple-choice questions about "
+                    + quiz_topic +
+                    " using only the study material. "
+                    "For each question, provide four options "
+                    "(A, B, C, D), the correct answer, and a "
+                    "short explanation. "
+                    "Use clear plain-text formatting. "
+                    "Do not use HTML tags or <br>. "
+                    "Put each option on a separate line."
+                )
+
+                st.subheader("Your MCQ Quiz")
+                st.markdown(quiz)
+
+            except Exception as e:
+                st.error(f"Error: {e}")
     else:
         st.warning("Please enter a topic.")
