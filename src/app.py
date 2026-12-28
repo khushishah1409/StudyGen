@@ -48,3 +48,31 @@ if st.button("Generate Answer"):
 
     else:
         st.warning("Please enter a question.")
+
+        # ELI10 Feature
+st.divider()
+st.header("🧒 Explain Like I'm 10")
+
+eli10_query = st.text_input(
+    "Enter a topic to understand simply:",
+    placeholder="Explain machine learning"
+)
+
+if st.button("Explain Simply"):
+    if eli10_query.strip():
+
+        with st.spinner("Preparing a simple explanation..."):
+            try:
+                eli10_answer = generate_answer(
+                    "Explain this topic in very simple language, "
+                    "like explaining it to a 10-year-old: " + eli10_query
+                )
+
+                st.subheader("Simple Explanation")
+                st.write(eli10_answer)
+
+            except Exception as e:
+                st.error(f"Error: {e}")
+
+    else:
+        st.warning("Please enter a topic.")
