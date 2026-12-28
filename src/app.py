@@ -136,3 +136,35 @@ if st.button("Generate MCQ Quiz"):
                 st.error(f"Error: {e}")
     else:
         st.warning("Please enter a topic.")
+
+        # Exam Paper Generator
+st.divider()
+st.header("📄 Exam Paper Generator")
+
+exam_topic = st.text_input(
+    "Enter a topic for the exam paper:",
+    placeholder="Image Processing",
+    key="exam_topic"
+)
+
+if st.button("Generate Exam Paper"):
+    if exam_topic.strip():
+
+        with st.spinner("Preparing your exam paper..."):
+            try:
+                exam_paper = generate_answer(
+                    "Create an exam paper about " + exam_topic +
+                    " using only the study material. Include "
+                    "5 short-answer questions, 3 long-answer questions, "
+                    "and 2 application-based questions. "
+                    "Provide model answers after all questions."
+                )
+
+                st.subheader("Your Exam Paper")
+                st.markdown(exam_paper)
+
+            except Exception as e:
+                st.error(f"Error: {e}")
+
+    else:
+        st.warning("Please enter a topic.")
