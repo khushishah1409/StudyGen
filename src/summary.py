@@ -20,6 +20,7 @@ client = chromadb.PersistentClient(
     path=str(project_folder / "vector_db")
 )
 
+# Access existing collection
 collection = client.get_or_create_collection(
     name="study_material"
 )
@@ -33,10 +34,10 @@ llm = ChatGroq(
 # Get user question
 query = input("Enter your question: ")
 
-# Generate query embedding
+# Generate question embedding
 query_embedding = model.encode(query).tolist()
 
-# Retrieve relevant documents
+# Retrieve relevant study material
 results = collection.query(
     query_embeddings=[query_embedding],
     n_results=3
@@ -45,7 +46,7 @@ results = collection.query(
 # Combine retrieved content
 context = "\n\n".join(results["documents"][0])
 
-# Generate summary using retrieved context
+# Generate answer using retrieved content
 prompt = f"""
 Answer the question using only the following study material.
 
