@@ -1,9 +1,28 @@
+
 import os
+from pathlib import Path
 from dotenv import load_dotenv
+import chromadb
+from sentence_transformers import SentenceTransformer
 from langchain_groq import ChatGroq
 
+# Locate project folder
+project_folder = Path(__file__).resolve().parent.parent
+
 # Load environment variables
-load_dotenv()
+load_dotenv(project_folder / ".env")
+
+# Load embedding model
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+# Connect to ChromaDB
+client = chromadb.PersistentClient(
+    path=str(project_folder / "vector_db")
+)
+
+collection = client.get_or_create_collection(
+    name="study_material"
+)
 
 # Initialize Groq LLM
 llm = ChatGroq(
@@ -11,8 +30,36 @@ llm = ChatGroq(
     temperature=0.2
 )
 
-# Test the LLM
-response = llm.invoke("Explain image processing in simple words.")
+# Get user question
+query = input("Enter your question: ")
 
-print("\nStudyGen Response:")
+# Generate query embedding
+query_embedding = model.encode(query).tolist()
+
+# Retrieve relevant documents
+results = collection.query(
+    query_embeddings=[query_embedding],
+    n_results=3
+)
+
+# Combine retrieved content
+context = "\n\n".join(results["documents"][0])
+
+# Generate summary using retrieved context
+prompt = f"""
+Answer the question using only the following study material.
+
+Study Material:
+{context}
+
+Question:
+{query}
+
+Provide a clear and simple explanation.
+"""
+
+response = llm.invoke(prompt)
+
+# Display final answer
+print("\nStudyGen Answer:")
 print(response.content)
