@@ -1,5 +1,3 @@
-
-import os
 from pathlib import Path
 from dotenv import load_dotenv
 import chromadb
@@ -31,36 +29,42 @@ llm = ChatGroq(
     temperature=0.2
 )
 
-# Get user question
-query = input("Enter your question: ")
+# Function to generate an answer
+def generate_answer(query):
 
-# Generate question embedding
-query_embedding = model.encode(query).tolist()
+    # Generate question embedding
+    query_embedding = model.encode(query).tolist()
 
-# Retrieve relevant study material
-results = collection.query(
-    query_embeddings=[query_embedding],
-    n_results=3
-)
+    # Retrieve relevant study material
+    results = collection.query(
+        query_embeddings=[query_embedding],
+        n_results=3
+    )
 
-# Combine retrieved content
-context = "\n\n".join(results["documents"][0])
+    # Combine retrieved content
+    context = "\n\n".join(results["documents"][0])
 
-# Generate answer using retrieved content
-prompt = f"""
-Answer the question using only the following study material.
+    # Create prompt
+    prompt = f"""
+    Answer the question using only the following study material.
 
-Study Material:
-{context}
+    Study Material:
+    {context}
 
-Question:
-{query}
+    Question:
+    {query}
 
-Provide a clear and simple explanation.
-"""
+    Provide a clear and simple explanation.
+    """
 
-response = llm.invoke(prompt)
+    # Generate answer using Groq
+    response = llm.invoke(prompt)
 
-# Display final answer
-print("\nStudyGen Answer:")
-print(response.content)
+    return response.content
+
+
+# Run directly from terminal if required
+if __name__ == "__main__":
+    query = input("Enter your question: ")
+    print("\nStudyGen Answer:")
+    print(generate_answer(query))
