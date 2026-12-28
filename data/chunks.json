@@ -1,0 +1,800 @@
+[
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 1\nIMAGE PROCESSING\nUSING PYTHON\nA Complete Learning Notebook\nEasy English • Clear explanations • Everyday examples • Business interpretation •\nPython practice\nCourse Code: 252C203\nCoverage: Sessions 1–14 and the 3-unit syllabus shared in class\nHow this notebook is written\nThese notes are designed to be copied into a personal handwritten notebook and used as a long-term\nlearning reference, not only for an examination. Each concept is explained from the beginning, followed\nby an easy example and a practical business interpretation. The language is intentionally simple, but the\nconcepts are explained with enough detail to build understanding.\nStudy path: First understand the idea, then read the example, then ask what business problem the\ntechnique solves. The business examples are teaching scenarios; they are not claims about a specific\ncompany.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 1
+        }
+    },
+    {
+        "content": "technique solves. The business examples are teaching scenarios; they are not claims about a specific\ncompany.\nSource approach: The order and terminology follow the IPP syllabus and the available Session 1–14\npresentation materials. Where a slide uses a short phrase, the note expands it in simple language\nwithout changing the central idea.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 1
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 2\nNOTEBOOK CONTENTS\nPart What you will learn\nSessions 1–2 Meaning of image processing, digital images, pixels, processing tasks, applications\nSessions 3–4 Image properties, formats, acquisition pipeline, image representation, quality metrics,\nbusiness trade-offs\nSessions 5–6 Geometric, intensity, morphological and perspective transformations; crop, resize, rotate,\ntranslate\nSessions 7–8 Why interpolation is needed; nearest neighbour, bilinear and bicubic interpolation\nSessions 9–10 RGB, HSV and grayscale; histograms; enhancement; smoothing and sharpening filters;\nrestoration\nSessions 11–12 Image noise, its causes and effects; Gaussian and median filtering; morphology\nSessions 13–14 Segmentation, thresholding, contours, bounding boxes, classification, detection, tracking,\nmodels and evaluation\nFinal reference Python starter examples, concept selection guide, glossary and connected business case\nA NOTE ABOUT THE SYLLABUS",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 2
+        }
+    },
+    {
+        "content": "models and evaluation\nFinal reference Python starter examples, concept selection guide, glossary and connected business case\nA NOTE ABOUT THE SYLLABUS\nThe syllabus image groups the course into three units. The PPTs provide a more detailed\nsession-by-session learning path. This notebook keeps both: the three syllabus units are used as the\nmain structure, while session labels are included so you can connect each note to the lecture.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 2
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 3\nUNIT 1 – FOUNDATIONS OF IMAGE PROCESSING\nSessions 1–4 | Understand what an image is, how a computer stores it, how a camera captures it, and\nhow image quality can be measured.\nSESSION 1 & 2 – FUNDAMENTALS OF IMAGE PROCESSING\n1. What is an image?\nIn easy words: An image is a visual representation of a person, object, place or scene. A digital image is\nstored by a computer as numbers. These numbers describe the brightness or colour at different\npositions.\nSimple example: A photo taken on a phone is a digital image. The phone stores it as a large collection of\npixel values.\nBusiness meaning: A retail company can store product photos in a database and use software to check\nproduct appearance, labels or shelf conditions.\n2. What is a digital image?\nIn easy words: A digital image is a two-dimensional grid, or matrix, made of tiny picture elements called",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 3
+        }
+    },
+    {
+        "content": "product appearance, labels or shelf conditions.\n2. What is a digital image?\nIn easy words: A digital image is a two-dimensional grid, or matrix, made of tiny picture elements called\npixels. Each pixel stores a value. In a grayscale image, the value represents brightness. In a colour\nimage, values represent colour channels.\nSimple example: Imagine a chessboard made of very tiny squares. Each square is a pixel. Together, the\npixels create the complete picture.\nBusiness meaning: A warehouse camera turns a real shelf into a digital grid. Software can then inspect the\ngrid to find products, empty spaces or misplaced items.\n3. What is a pixel?\nIn easy words: A pixel is the smallest individual element of a digital image. It has a position and stores\nintensity or colour information. More pixels can provide more spatial detail when the image is captured\nwell.\nSimple example: In a common 8-bit grayscale image, pixel value 0 is black, 255 is white, and values\nbetween them are shades of gray.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 3
+        }
+    },
+    {
+        "content": "well.\nSimple example: In a common 8-bit grayscale image, pixel value 0 is black, 255 is white, and values\nbetween them are shades of gray.\nBusiness meaning: In a product inspection image, pixels help represent tiny scratches, labels and edges. If\nthe image has too few pixels, small defects may not be visible.\n4. Image coordinate system\nIn easy words: A computer identifies pixel positions using coordinates. In the common image coordinate\nsystem, the origin (0, 0) is at the top-left. The x-coordinate increases toward the right, and the\ny-coordinate increases downward.\nSimple example: The pixel at (10, 20) is 10 positions from the left and 20 positions down from the top.\nBusiness meaning: A detection system uses coordinates to draw a box around a product or crop a selected\nregion from a shelf image.\n5. What is image processing?\nIn easy words: Image processing means using a computer to change an image, improve its appearance,",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 3
+        }
+    },
+    {
+        "content": "region from a shelf image.\n5. What is image processing?\nIn easy words: Image processing means using a computer to change an image, improve its appearance,\nstudy it, or obtain useful information from it. It can be as simple as resizing a photo or as advanced as\ndetecting objects.\nSimple example: A phone brightens a dark photograph. A factory system checks whether a bottle cap is\ncracked.\nBusiness meaning: A business uses image processing when visual information can improve an activity\nsuch as inspection, security, diagnosis, customer experience or stock management.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 3
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 4\n6. Main tasks in image processing\nIn easy words: The main tasks are enhancement, restoration, analysis, compression and recognition.\nEach task solves a different kind of problem.\nSimple example: Enhancement makes a dark photo clearer. Restoration reduces blur or noise. Analysis\nmeasures an object's size. Compression reduces file size. Recognition identifies a face or product.\nBusiness meaning: A manufacturer may restore a noisy image, enhance its contrast, analyse the product\nshape and recognise whether the item is acceptable. These tasks can work together in one workflow.\nTask Meaning in simple words Example\nEnhancement Make an image look clearer or better Adjust brightness or contrast\nRestoration Reduce damage such as blur or noise Clean a grainy scan\nAnalysis Measure or extract information Measure object area\nCompression Reduce storage or transfer size Save a smaller product photo\nRecognition /\nunderstanding",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 4
+        }
+    },
+    {
+        "content": "Analysis Measure or extract information Measure object area\nCompression Reduce storage or transfer size Save a smaller product photo\nRecognition /\nunderstanding\nIdentify an object or pattern Recognise a face or bottle\n7. Levels of image processing\nIn easy words: Image processing can move from improving pixels to understanding what the image\ncontains. Enhancement changes appearance; analysis extracts measurable features; recognition or\nunderstanding identifies objects and meaning.\nSimple example: First improve a shelf photo, then measure the empty shelf area, then identify which\nproduct is missing.\nBusiness meaning: A retailer can move from simply storing images to using them to make inventory\ndecisions.\n8. Why image processing is important\nIn easy words: It helps computers work with visual information. It can improve image quality, reduce\nrepeated manual work, make inspection more consistent, and support faster decisions. Results still",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 4
+        }
+    },
+    {
+        "content": "In easy words: It helps computers work with visual information. It can improve image quality, reduce\nrepeated manual work, make inspection more consistent, and support faster decisions. Results still\ndepend on image quality, software design and human review where needed.\nSimple example: A factory camera checks every item on a conveyor belt instead of asking a person to\ninspect every item manually.\nBusiness meaning: The company may reduce inspection time, detect defects earlier and improve\nconsistency. It should still review uncertain or high-risk cases.\n9. Applications in different industries\nIn easy words: Image processing is useful in any industry where images contain information that\nmatters.\nSimple example: Healthcare: X-ray and MRI analysis. Agriculture: crop monitoring. Retail: shelf and\nproduct monitoring. Banking: cheque image processing. Manufacturing: defect inspection. Security: CCTV\nanalysis. Transport: traffic monitoring.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 4
+        }
+    },
+    {
+        "content": "product monitoring. Banking: cheque image processing. Manufacturing: defect inspection. Security: CCTV\nanalysis. Transport: traffic monitoring.\nBusiness meaning: The technology should be selected according to the business problem. A hospital\nneeds image detail for diagnosis; an online store may prioritize fast-loading product photographs.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 4
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 5\nSESSION 3 & 4 – IMAGE PROPERTIES, FORMATS AND QUALITY\n10. Image resolution\nIn easy words: Resolution describes how many pixels make up an image. It is commonly written as width\n× height. A higher pixel count can show more detail, provided the camera and capture conditions are\ngood.\nSimple example: A 1920 × 1080 image contains 1920 pixels across and 1080 pixels down.\nBusiness meaning: A security company may need enough resolution to inspect a vehicle number plate. A\nwebsite may use smaller images when extreme detail is not necessary.\n11. Spatial resolution and intensity resolution\nIn easy words: Spatial resolution relates to how many pixels represent the scene. Intensity or\nradiometric resolution relates to how many different brightness levels each pixel can represent.\nSimple example: A larger image has more pixel positions. An 8-bit grayscale image can represent 256\nbrightness levels.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 5
+        }
+    },
+    {
+        "content": "Simple example: A larger image has more pixel positions. An 8-bit grayscale image can represent 256\nbrightness levels.\nBusiness meaning: For medical images, both the detail of the scan and the ability to represent subtle\nintensity differences may matter.\n12. Aspect ratio\nIn easy words: Aspect ratio is the relationship between image width and height. It is usually written as\nwidth:height. Common examples are 1:1, 4:3 and 16:9.\nSimple example: A square profile photo has a 1:1 ratio. A widescreen video frame often uses 16:9.\nBusiness meaning: An e-commerce website keeps product images in a consistent ratio so that the product\ngrid looks organized. When resizing, the ratio should be maintained to avoid stretching.\n13. Colour depth / bit depth\nIn easy words: Colour depth tells us how many bits are used to represent a pixel. More bits allow more\npossible intensity or colour values. The number of possible values is 2 raised to the number of bits.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 5
+        }
+    },
+    {
+        "content": "possible intensity or colour values. The number of possible values is 2 raised to the number of bits.\nSimple example: An 8-bit grayscale image has 2^8 = 256 levels, usually from 0 to 255. A 24-bit RGB\nimage commonly uses 8 bits for each of the three channels.\nBusiness meaning: A printing or medical imaging workflow may need enough bit depth to preserve subtle\nshades. A simple web thumbnail may not need the same level of detail.\n14. Pixel intensity\nIn easy words: Pixel intensity is the brightness value stored at a pixel. In a common 8-bit grayscale\nimage, 0 represents black and 255 represents white. Values between them represent gray shades.\nSimple example: A pixel value of 20 is dark; a pixel value of 230 is bright.\nBusiness meaning: A quality-control system can compare intensity patterns to identify dark stains or\nunusually bright defects.\n15. Bit planes\nIn easy words: A bit plane is one layer of the binary bits that make up pixel values. An 8-bit grayscale",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 5
+        }
+    },
+    {
+        "content": "unusually bright defects.\n15. Bit planes\nIn easy words: A bit plane is one layer of the binary bits that make up pixel values. An 8-bit grayscale\nimage has eight bit planes, from the least significant bit to the most significant bit. Higher bit planes\nusually contribute more to the visible structure.\nSimple example: The binary value of a pixel is made from eight 0s or 1s. Each position forms a bit plane\nacross the image.\nBusiness meaning: Bit-plane analysis can help study how image information is distributed and can be\nuseful in image analysis and certain data-hiding or compression concepts.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 5
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 6\n16. Image formats: JPEG, PNG and TIFF\nIn easy words: An image format describes how image data is saved. Formats differ in compression,\nquality, file size and support for transparency.\nSimple example: JPEG is commonly lossy and good for photographs. PNG is lossless and supports\ntransparency. TIFF is often used when high-quality storage is important.\nBusiness meaning: An online store may choose JPEG to make product pages load quickly. A design team\nmay choose PNG for transparent logos. A medical archive may choose TIFF or another approved lossless\nformat to preserve detail.\nFormat Compression / features Common use\nJPEG / JPG Usually lossy; smaller files; some detail may be lost Photographs and web images\nPNG Lossless; supports transparency Logos, icons and graphics\nTIFF High-quality storage; may be large; compression\noptions vary\nMedical, printing and archiving\n17. Lossy and lossless compression",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 6
+        }
+    },
+    {
+        "content": "PNG Lossless; supports transparency Logos, icons and graphics\nTIFF High-quality storage; may be large; compression\noptions vary\nMedical, printing and archiving\n17. Lossy and lossless compression\nIn easy words: Lossy compression reduces file size by permanently removing some image information.\nLossless compression reduces size without losing the original pixel information.\nSimple example: Saving a photo as a highly compressed JPEG may reduce detail. Saving a graphic as PNG\ncan preserve its pixel data without lossy compression.\nBusiness meaning: A social media website may accept some quality loss to save storage and loading time.\nA medical or legal archive may prioritize preserving the original details.\n18. Image acquisition: from scene to screen\nIn easy words: Image acquisition is the process of capturing a real-world scene and converting it into\ndigital data that a computer can store and process.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 6
+        }
+    },
+    {
+        "content": "18. Image acquisition: from scene to screen\nIn easy words: Image acquisition is the process of capturing a real-world scene and converting it into\ndigital data that a computer can store and process.\nSimple example: When you take a selfie, light from the scene enters the camera lens, reaches the sensor,\nis converted into signals, and becomes a digital image.\nBusiness meaning: A factory can install cameras on a production line to capture each item. Good\nacquisition reduces errors before software processing even begins.\nImage acquisition pipeline\nScene → Lens / Image formation → Sensor (CCD or CMOS) → Sampling → Quantisation → Processing and\nstorage\n19. Image formation and lens\nIn easy words: Light reflects from objects and enters the camera through the lens. The lens focuses the\nlight onto the sensor. Focus and exposure affect how much useful detail is captured.\nSimple example: If a camera lens is out of focus, the photograph may look blurry even if the sensor has\nmany pixels.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 6
+        }
+    },
+    {
+        "content": "Simple example: If a camera lens is out of focus, the photograph may look blurry even if the sensor has\nmany pixels.\nBusiness meaning: A warehouse should maintain camera focus and positioning. Poor capture cannot\nalways be fixed later by software.\n20. Image sensor: CCD and CMOS\nIn easy words: A sensor converts incoming light into electrical signals. CCD and CMOS are two types of\nimage sensors used in digital cameras. The sensor's quality and sensitivity affect image noise and detail.\nSimple example: A camera in a dim warehouse may produce a grainy image if the sensor receives too\nlittle light.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 6
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 7\nBusiness meaning: Choosing suitable cameras and lighting can reduce the need for heavy image\ncorrection and improve inspection reliability.\n21. Sampling\nIn easy words: Sampling converts the continuous visual scene into a grid of separate pixel positions. The\nnumber and spacing of these samples affect spatial resolution.\nSimple example: A high-resolution camera samples a scene with more pixel positions than a low-resolution\ncamera.\nBusiness meaning: A company inspecting tiny printed codes needs enough sampling resolution to capture\nthe code clearly.\n22. Quantisation\nIn easy words: Quantisation assigns each sampled pixel a value from a limited set of intensity levels.\nThe number of levels depends on bit depth.\nSimple example: An 8-bit grayscale image uses 256 possible brightness levels.\nBusiness meaning: More intensity levels can preserve smoother changes in brightness, which may be\nimportant when inspecting subtle patterns.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 7
+        }
+    },
+    {
+        "content": "Business meaning: More intensity levels can preserve smoother changes in brightness, which may be\nimportant when inspecting subtle patterns.\n23. Factors affecting image acquisition quality\nIn easy words: Image quality can be affected by lighting, sensor sensitivity (ISO), lens quality and focus,\nsampling rate or resolution, quantisation levels, and noise.\nSimple example: A poorly lit room, a dirty lens or camera vibration can produce an image that is difficult to\nanalyse.\nBusiness meaning: Businesses should improve lighting, camera placement and focus before relying only\non software corrections.\n24. Spatial domain and frequency domain\nIn easy words: The spatial domain works directly with pixel values and their positions. The frequency\ndomain describes how quickly brightness changes across an image. Smooth regions are associated with\nlow spatial frequencies; edges and fine textures contain higher spatial frequencies.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 7
+        }
+    },
+    {
+        "content": "domain describes how quickly brightness changes across an image. Smooth regions are associated with\nlow spatial frequencies; edges and fine textures contain higher spatial frequencies.\nSimple example: Changing brightness is a spatial-domain operation. Studying repeating patterns or\napplying certain frequency filters can use the frequency domain.\nBusiness meaning: A team may use spatial operations for direct brightness or threshold changes and\nfrequency techniques for selected filtering, denoising or compression tasks.\nSpatial domain Frequency domain\nWorks directly with pixel values Represents patterns of intensity change\nPixel position is central Spatial frequency is central\nExamples: brightness, thresholding, direct filtering Examples: frequency filtering and some compression\nmethods\nOften intuitive for direct image edits Useful for understanding and modifying frequency\ncomponents\n25. Fourier Transform",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 7
+        }
+    },
+    {
+        "content": "methods\nOften intuitive for direct image edits Useful for understanding and modifying frequency\ncomponents\n25. Fourier Transform\nIn easy words: The Fourier Transform converts an image from its spatial representation into a frequency\nrepresentation. It helps show which spatial frequencies are present in an image.\nSimple example: A smooth sky area contains gradual changes, while a sharp building edge contains rapid\nchanges.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 7
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 8\nBusiness meaning: In image restoration, frequency analysis can help identify or reduce certain kinds of\nnoise and can support filtering decisions.\n26. Image quality metrics: why measure quality?\nIn easy words: After an image is compressed, enhanced or restored, we may want to compare it with the\noriginal. Quality metrics give numerical ways to describe the difference. No single metric explains every\naspect of human visual quality.\nSimple example: A company compares an original product photo with a compressed copy before deciding\nwhether the copy is good enough for its website.\nBusiness meaning: Quality measurement helps businesses balance storage cost, processing speed and\nthe detail needed for the task.\n27. MSE – Mean Squared Error\nIn easy words: MSE calculates the average squared difference between corresponding pixel values in\ntwo images. A lower MSE means the pixel values are numerically closer. MSE equal to zero means the",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 8
+        }
+    },
+    {
+        "content": "In easy words: MSE calculates the average squared difference between corresponding pixel values in\ntwo images. A lower MSE means the pixel values are numerically closer. MSE equal to zero means the\ncompared images are identical pixel by pixel.\nSimple example: If every pixel in the processed image matches the original, MSE is 0.\nBusiness meaning: A company can compare compressed images with originals. Lower MSE usually\nindicates less pixel-level change, but it does not always mean the image looks better to a person.\n28. PSNR – Peak Signal-to-Noise Ratio\nIn easy words: PSNR compares the maximum possible signal value with the error level. It is expressed in\ndecibels (dB). A higher PSNR generally indicates less distortion compared with the reference image.\nSimple example: If two compressed versions are compared, the version with higher PSNR generally has\nless pixel-level distortion.\nBusiness meaning: A media company can use PSNR as one indicator when testing image compression",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 8
+        }
+    },
+    {
+        "content": "less pixel-level distortion.\nBusiness meaning: A media company can use PSNR as one indicator when testing image compression\nsettings. It should not rely on PSNR alone.\n29. SSIM – Structural Similarity Index\nIn easy words: SSIM compares two images using luminance, contrast and structure. Its common range is\n0 to 1, where a value closer to 1 indicates greater structural similarity.\nSimple example: Two images may have some pixel differences but still look similar in their overall\nstructure. SSIM is designed to reflect this kind of visual similarity better than a simple pixel-error measure.\nBusiness meaning: A company choosing an image compression setting can use SSIM alongside MSE and\nPSNR to better understand perceived image quality.\nMetric What it measures Better result\nMSE Average squared pixel difference Lower\nPSNR Signal-to-noise ratio in decibels Higher\nSSIM Similarity in luminance, contrast and structure Closer to 1\nWorked interpretation from the lecture example",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 8
+        }
+    },
+    {
+        "content": "PSNR Signal-to-noise ratio in decibels Higher\nSSIM Similarity in luminance, contrast and structure Closer to 1\nWorked interpretation from the lecture example\nSuppose Version A has MSE 12, PSNR 42 dB and SSIM 0.98; Version B has 85, 29 dB and 0.87; Version C\nhas 310, 21 dB and 0.61. All three metrics point to A as the best of these three versions and C as the\nworst. The business should still choose based on the use case: diagnostic or identification images need\nmore detail than ordinary social-media thumbnails.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 8
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 9\n30. PIL / Pillow\nIn easy words: PIL means Python Imaging Library. The modern maintained package is commonly called\nPillow. It is used to open, create, edit, convert and save image files.\nSimple example: A Python program can open a JPEG product photo, resize it and save a PNG copy.\nBusiness meaning: An e-commerce team can use Pillow to prepare thousands of product images in a\nconsistent size and format.\n31. OpenCV\nIn easy words: OpenCV is an open-source computer vision library. It provides tools for image reading,\ncolour conversion, filtering, geometric transformations, edge detection, video processing and object\ndetection workflows.\nSimple example: OpenCV can read an image, convert it to grayscale, blur it and detect edges.\nBusiness meaning: A manufacturing company can use OpenCV to prepare camera images before checking\nproducts for defects.\n32. PIL and OpenCV: practical difference",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 9
+        }
+    },
+    {
+        "content": "Business meaning: A manufacturing company can use OpenCV to prepare camera images before checking\nproducts for defects.\n32. PIL and OpenCV: practical difference\nIn easy words: Pillow is especially convenient for basic image opening, editing and saving. OpenCV\nprovides a broad set of computer-vision and image-analysis operations. They can be used together.\nSimple example: Use Pillow to resize a product picture and OpenCV to detect edges in the resized picture.\nBusiness meaning: A business workflow can use the simplest suitable library for each step rather than\nchoosing only one library for everything.\nSmall Python starter example – opening and displaying an image\nfrom PIL import Image\nimage = Image.open('product.jpg')\nprint(image.size)\nimage.show()\nSmall OpenCV starter example – read and convert to grayscale\nimport cv2\nimage = cv2.imread('product.jpg')\ngray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)\ncv2.imshow('Grayscale', gray)\ncv2.waitKey(0)\ncv2.destroyAllWindows()",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 9
+        }
+    },
+    {
+        "content": "import cv2\nimage = cv2.imread('product.jpg')\ngray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)\ncv2.imshow('Grayscale', gray)\ncv2.waitKey(0)\ncv2.destroyAllWindows()\nImportant OpenCV detail: OpenCV commonly reads colour images in BGR channel order, while many\ndisplay tools expect RGB. If an image looks bluish or reddish when displayed with another library, check\nwhether the channels need conversion.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 9
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 10\nUNIT 2 – IMAGE TRANSFORMATIONS, COLOUR\nAND FILTERS\nSessions 5–10 | Learn how images are changed, how missing pixel values are estimated, how colours\nare represented, and how histograms and filters improve images.\nSESSION 5 & 6 – BASIC TRANSFORMATIONS\n33. What is an image transformation?\nIn easy words: An image transformation changes the position, size, shape, intensity or structure of an\nimage. Transformations help prepare images for viewing, comparison and analysis.\nSimple example: A store camera captures a tilted product image. The software rotates and crops it before\nchecking the label.\nBusiness meaning: Businesses use transformations to standardize images so that later processing works\nmore reliably.\n34. Geometric transformations\nIn easy words: Geometric transformations change where pixels are located or how the image is shaped.\nThe main examples are translation, rotation, scaling, shearing and reflection.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 10
+        }
+    },
+    {
+        "content": "In easy words: Geometric transformations change where pixels are located or how the image is shaped.\nThe main examples are translation, rotation, scaling, shearing and reflection.\nSimple example: Moving a picture, turning it, enlarging it or flipping it are geometric transformations.\nBusiness meaning: A company may align product photos from different cameras before comparing them.\nTransformation Easy meaning Everyday example\nTranslation Move the image Shift a photo to the right\nRotation Turn the image Rotate a tilted document\nScaling Enlarge or shrink Resize a product photo\nShearing Slant the image Correct or create a slanted shape\nReflection Flip the image Mirror a photo horizontally\n35. Translation\nIn easy words: Translation moves an image horizontally, vertically or both without intentionally changing\nits size or shape.\nSimple example: Move a product photo 20 pixels to the right and 10 pixels down.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 10
+        }
+    },
+    {
+        "content": "its size or shape.\nSimple example: Move a product photo 20 pixels to the right and 10 pixels down.\nBusiness meaning: A retailer can align products to a common position in catalogue images.\n36. Rotation\nIn easy words: Rotation turns an image around a chosen point by a specified angle. Rotating an image\nmay create empty spaces around the corners, so the output size and interpolation method matter.\nSimple example: Rotate a scanned invoice by 90 degrees so its text is upright.\nBusiness meaning: A document-processing business can rotate scanned pages before applying text\nrecognition.\n37. Scaling\nIn easy words: Scaling changes the size of an image. Enlarging is called upscaling; reducing is called\ndownscaling. Scaling changes the number or spacing of pixel positions in the output.\nSimple example: A 200 × 200 logo is enlarged to fit a poster.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 10
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 11\nBusiness meaning: An online store creates different image sizes for product thumbnails, product detail\npages and mobile screens.\n38. Shearing\nIn easy words: Shearing slants an image by shifting rows or columns by different amounts. It changes\nthe shape of objects in the image.\nSimple example: A square can look like a slanted parallelogram after shearing.\nBusiness meaning: A document image may be adjusted as part of correcting geometric distortion,\nalthough perspective correction is often more suitable for camera-angle distortion.\n39. Reflection\nIn easy words: Reflection flips an image across a horizontal or vertical axis. A horizontal flip swaps left\nand right; a vertical flip swaps top and bottom.\nSimple example: A selfie app may mirror a preview horizontally.\nBusiness meaning: A visual inspection system may use reflection as data augmentation so a model learns\nfrom different orientations, when the real task permits it.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 11
+        }
+    },
+    {
+        "content": "Business meaning: A visual inspection system may use reflection as data augmentation so a model learns\nfrom different orientations, when the real task permits it.\n40. Cropping\nIn easy words: Cropping removes unwanted outer parts of an image and keeps a selected region. The\nselected area is often called the region of interest (ROI). Cropping does not simply make the entire\nimage smaller; it removes parts.\nSimple example: Crop a product photo so only the bottle remains and the empty background is removed.\nBusiness meaning: A retailer can focus on the product label rather than processing the entire photograph.\n41. Resizing\nIn easy words: Resizing changes the width and height of the full image. It is commonly used to fit images\nto a required display or model input size. Maintaining the aspect ratio helps prevent stretching.\nSimple example: Resize a 1200 × 800 photo to a smaller display size while keeping the same\nwidth-to-height proportion.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 11
+        }
+    },
+    {
+        "content": "Simple example: Resize a 1200 × 800 photo to a smaller display size while keeping the same\nwidth-to-height proportion.\nBusiness meaning: A business can reduce storage and loading time by creating smaller versions for web\npages. The original high-quality file can be retained for future use.\n42. Cropping versus resizing\nIn easy words: Cropping removes selected parts of the image. Resizing changes the dimensions of the\nwhole image. Cropping focuses attention; resizing changes display size.\nSimple example: Cutting a bottle out of a shelf photo is cropping. Making the full shelf photo 50% smaller\nis resizing.\nBusiness meaning: Use cropping to isolate the business-relevant area and resizing to meet technical or\ndisplay requirements.\n43. Intensity transformations\nIn easy words: Intensity transformations change pixel brightness or contrast without mainly changing\nthe pixel positions. Examples include brightness adjustment, contrast stretching and thresholding.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 11
+        }
+    },
+    {
+        "content": "In easy words: Intensity transformations change pixel brightness or contrast without mainly changing\nthe pixel positions. Examples include brightness adjustment, contrast stretching and thresholding.\nSimple example: Brighten a dark product image without moving the product.\nBusiness meaning: A company can make labels easier to inspect by adjusting image brightness and\ncontrast.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 11
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 12\n44. Morphological transformations\nIn easy words: Morphological transformations change the shape of foreground regions in an image.\nCommon operations include erosion, dilation, opening and closing. They are often applied to binary\nimages.\nSimple example: Remove tiny white spots from a binary product mask or fill a small gap in an object\nregion.\nBusiness meaning: A business can clean object masks before measuring product area or counting objects.\n45. Perspective / projective transformation\nIn easy words: Perspective transformation changes the viewpoint of an image and can correct a surface\nthat appears tilted or trapezoid-shaped because the camera was not directly in front of it.\nSimple example: A document photographed at an angle may look like a trapezoid. Perspective correction\ncan make it look more rectangular.\nBusiness meaning: A bank or logistics company can correct photographed forms or labels before reading\ntext or codes.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 12
+        }
+    },
+    {
+        "content": "can make it look more rectangular.\nBusiness meaning: A bank or logistics company can correct photographed forms or labels before reading\ntext or codes.\nSESSION 7 & 8 – INTERPOLATION\n46. Why do we need interpolation?\nIn easy words: When an image is resized, rotated, translated or otherwise transformed, the new pixel\ngrid may not line up exactly with the old grid. Some output pixel positions fall between original pixels.\nInterpolation estimates the new pixel values using nearby pixels.\nSimple example: When you zoom into a photo, the computer must estimate values for new pixel positions.\nIt cannot create genuine details that were never captured.\nBusiness meaning: A digital billboard company may use interpolation to prepare one image for screens of\ndifferent sizes. A suitable method helps keep the result visually smoother.\n47. How interpolation works – simple idea\nIn easy words: Think of the original image as a grid of small squares. A transformation moves or changes",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 12
+        }
+    },
+    {
+        "content": "47. How interpolation works – simple idea\nIn easy words: Think of the original image as a grid of small squares. A transformation moves or changes\nthe grid. New positions may not have an exact original pixel value. Interpolation looks at nearby pixels\nand estimates a value for the new position.\nSimple example: When rotating a photo by a small angle, empty positions can appear between the old\npixel locations. Interpolation estimates what should appear there.\nBusiness meaning: Good interpolation reduces rough edges and blocky results, but it cannot recover\ninformation that was not present in the original image.\n48. Nearest Neighbour interpolation\nIn easy words: Nearest Neighbour selects the value of the closest original pixel. It is simple and fast. It\ncan create blocky or pixelated results when an image is enlarged.\nSimple example: If a new pixel is closest to a black pixel, it copies that black value.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 12
+        }
+    },
+    {
+        "content": "can create blocky or pixelated results when an image is enlarged.\nSimple example: If a new pixel is closest to a black pixel, it copies that black value.\nBusiness meaning: It can be useful for resizing masks or label images where pixel categories must remain\nunchanged. It is often not the best choice for smooth photographs.\n49. Bilinear interpolation\nIn easy words: Bilinear interpolation uses the four nearest surrounding pixels. It calculates a weighted\naverage based on the distance to those pixels. It usually looks smoother than nearest neighbour.\nSimple example: A new pixel between four original pixels receives a value based on how close it is to each\none.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 12
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 13\nBusiness meaning: A website may use bilinear interpolation for ordinary image resizing when a balance\nbetween speed and smoothness is needed.\n50. Bicubic interpolation\nIn easy words: Bicubic interpolation uses a larger neighbourhood, commonly 16 surrounding pixels, and\na cubic calculation to estimate the new value. It often produces smoother and more detailed-looking\nresults than nearest neighbour, but needs more computation.\nSimple example: When enlarging a product photograph, bicubic interpolation estimates new pixel values\nusing a wider group of nearby pixels.\nBusiness meaning: A design team may choose bicubic resizing for high-quality product images where\nappearance matters more than processing speed.\nMethod Nearby pixels used Result / trade-off\nNearest Neighbour 1 Fast; may look blocky\nBilinear 4 Smoother; moderate computation\nBicubic 16 Often smoother detail; more computation",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 13
+        }
+    },
+    {
+        "content": "Method Nearby pixels used Result / trade-off\nNearest Neighbour 1 Fast; may look blocky\nBilinear 4 Smoother; moderate computation\nBicubic 16 Often smoother detail; more computation\n51. What happens when images are enlarged or reduced?\nIn easy words: Enlarging spreads existing pixels over a larger area and requires estimated values.\nReducing combines information from multiple original pixels, so some fine details may disappear. A\nscreenshot or low-resolution crop cannot reveal details that were never stored.\nSimple example: A 200 × 200 logo enlarged to poster size may look rough. A high-resolution image\nreduced for a profile picture may look smoother but contain fewer pixels.\nBusiness meaning: Businesses should keep a high-quality original and create smaller copies for different\nuses rather than repeatedly enlarging already-small images.\n52. Common problems from poor resizing or interpolation",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 13
+        }
+    },
+    {
+        "content": "uses rather than repeatedly enlarging already-small images.\n52. Common problems from poor resizing or interpolation\nIn easy words: Poor resizing can cause pixelation, blur, jagged edges, distorted shapes, loss of fine\ndetails and unreadable small text. Ignoring aspect ratio can stretch or squash objects.\nSimple example: A barcode may become too blurred after resizing and fail to scan.\nBusiness meaning: A warehouse should preserve enough detail in package labels and barcodes when\npreparing images for automated reading.\nSESSION 9 & 10 – COLOUR SPACES, HISTOGRAMS AND FILTERS\n53. What is a colour space?\nIn easy words: A colour space is a system for representing colours using numbers. Different colour\nspaces make different image-processing tasks easier.\nSimple example: A computer may represent a colour using red, green and blue values or using hue,\nsaturation and value.\nBusiness meaning: A warehouse can use a colour space that makes it easier to identify products by label\ncolour.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 13
+        }
+    },
+    {
+        "content": "saturation and value.\nBusiness meaning: A warehouse can use a colour space that makes it easier to identify products by label\ncolour.\n54. RGB colour space\nIn easy words: RGB stands for Red, Green and Blue. A colour is represented by combining values from\nthese three channels. In a common 8-bit-per-channel image, each channel ranges from 0 to 255.\nSimple example: Red is represented by high red and low green and blue values. White has high values in\nall three channels; black has low values in all three.\nBusiness meaning: A retail website uses RGB images to display products on screens.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 13
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 14\n55. HSV colour space\nIn easy words: HSV stands for Hue, Saturation and Value. Hue describes the basic colour, saturation\ndescribes how strong or pure the colour is, and value describes brightness. HSV can make colour-based\nselection easier than working directly with RGB in some tasks.\nSimple example: A system can select pixels that fall within a hue range associated with a red label.\nBusiness meaning: A warehouse can identify packages with a particular coloured sticker even when\nbrightness changes moderately.\n56. Grayscale\nIn easy words: A grayscale image represents brightness using shades from black to white instead of full\ncolour. In a common 8-bit image, values range from 0 to 255.\nSimple example: A black-and-white document scan is a grayscale image.\nBusiness meaning: A company may convert an image to grayscale before edge detection or text\nprocessing when colour is not needed.\nColour space Represents Useful when",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 14
+        }
+    },
+    {
+        "content": "Business meaning: A company may convert an image to grayscale before edge detection or text\nprocessing when colour is not needed.\nColour space Represents Useful when\nRGB Red, Green and Blue Displaying and storing ordinary colour images\nHSV Hue, Saturation and Value Selecting or separating colours\nGrayscale Brightness / intensity Processing shape, edges or text without colour\n57. Why convert between colour spaces?\nIn easy words: Colour-space conversion changes the numerical representation of an image. It can\nseparate brightness from colour, simplify processing, support colour-based segmentation, or remove\ncolour information when it is unnecessary.\nSimple example: Convert an RGB image to grayscale before a simple edge-detection operation. Convert\nRGB to HSV to select a coloured object.\nBusiness meaning: A product inspection system can use HSV to find a coloured label and grayscale to\ninspect the printed shape or boundary.\n58. What is an image histogram?",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 14
+        }
+    },
+    {
+        "content": "Business meaning: A product inspection system can use HSV to find a coloured label and grayscale to\ninspect the printed shape or boundary.\n58. What is an image histogram?\nIn easy words: A histogram is a graph showing how many pixels have each intensity or colour value. For\na grayscale image, the horizontal axis represents intensity values and the vertical axis represents the\nnumber of pixels at each value.\nSimple example: If most pixels are dark, the histogram has many counts on the left side. If most pixels are\nbright, many counts appear on the right.\nBusiness meaning: A retailer can inspect histograms to identify underexposed or overexposed shelf\nphotographs before running product detection.\n59. How to read a grayscale histogram\nIn easy words: A histogram concentrated on the left usually indicates a dark image. A histogram\nconcentrated on the right usually indicates a bright image. A narrow distribution often indicates low",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 14
+        }
+    },
+    {
+        "content": "In easy words: A histogram concentrated on the left usually indicates a dark image. A histogram\nconcentrated on the right usually indicates a bright image. A narrow distribution often indicates low\ncontrast. A wider distribution may indicate a wider range of tones.\nSimple example: A dull image with pixel values grouped in a narrow middle range may have low contrast.\nBusiness meaning: A quality-control team can use histogram patterns to decide whether an image needs\nbrightness or contrast correction.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 14
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 15\n60. Brightness adjustment\nIn easy words: Brightness adjustment increases or decreases pixel intensity values. Increasing\nbrightness makes an image lighter; decreasing brightness makes it darker. Values may need to be\nclipped to the valid range.\nSimple example: Brighten a dark photograph of a package label.\nBusiness meaning: A warehouse can make poorly lit images easier to inspect, but excessive brightness\nmay hide details in bright areas.\n61. Contrast stretching\nIn easy words: Contrast stretching expands a limited range of pixel values across a wider range. It can\nmake dark and bright regions easier to distinguish.\nSimple example: If an image uses only values from 80 to 150, stretching can spread them across a wider\nintensity range.\nBusiness meaning: A manufacturer can improve a low-contrast surface image so scratches and edges\nbecome more visible.\n62. Histogram equalisation",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 15
+        }
+    },
+    {
+        "content": "intensity range.\nBusiness meaning: A manufacturer can improve a low-contrast surface image so scratches and edges\nbecome more visible.\n62. Histogram equalisation\nIn easy words: Histogram equalisation redistributes intensity values using the cumulative histogram so\nthat the image uses a broader range of brightness levels. It can improve global contrast, especially in\nsome low-contrast images.\nSimple example: A dim image may show more visible texture after histogram equalisation.\nBusiness meaning: A company can enhance inspection images before analysis. However, equalisation may\nalso make noise more visible or change the natural appearance, so the result should be checked.\n63. Histogram equalisation versus contrast stretching\nIn easy words: Contrast stretching expands the intensity range, often using a linear mapping. Histogram\nequalisation redistributes intensity values based on the histogram and its cumulative distribution. Both\ncan improve contrast, but they work differently.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 15
+        }
+    },
+    {
+        "content": "equalisation redistributes intensity values based on the histogram and its cumulative distribution. Both\ncan improve contrast, but they work differently.\nSimple example: Stretching spreads the darkest and brightest values across a target range. Equalisation\nredistributes values according to how frequently they occur.\nBusiness meaning: Choose the method based on the image and the task. Always check whether\nenhancement improves the detail the business actually needs.\nContrast stretching Histogram equalisation\nUsually uses linear scaling Uses histogram distribution / cumulative distribution\nExpands a selected intensity range Redistributes intensity values\nUseful when the image uses a narrow range Useful for some low-contrast images\nCan preserve a more predictable mapping May change the overall appearance more strongly\n64. Thresholding as an enhancement / separation method\nIn easy words: Thresholding compares pixel intensity with a threshold value and assigns pixels to",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 15
+        }
+    },
+    {
+        "content": "64. Thresholding as an enhancement / separation method\nIn easy words: Thresholding compares pixel intensity with a threshold value and assigns pixels to\ngroups, often foreground and background. It is commonly used to create a binary image for later\nanalysis.\nSimple example: Pixels brighter than a chosen threshold become white, and darker pixels become black.\nBusiness meaning: A logistics company can separate dark printed text from a light label background\nbefore reading it.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 15
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 16\n65. What is image filtering?\nIn easy words: Image filtering changes pixel values by using nearby pixels. A filter can smooth an image,\nreduce noise, sharpen details or highlight edges. The chosen filter depends on the problem.\nSimple example: A filter looks at a small neighbourhood around each pixel and calculates a new value.\nBusiness meaning: A factory can filter images before defect detection so that noise does not create false\ndefects.\n66. Mean filter\nIn easy words: A mean filter replaces each pixel with the average of the values in its neighbourhood. It\nsmooths an image and can reduce some random noise, but it may blur edges and small details.\nSimple example: In a 3 × 3 neighbourhood, add the nine pixel values and divide by nine. Use that average\nfor the centre pixel.\nBusiness meaning: A business may use mean filtering to smooth mild noise, but should avoid it when tiny\nscratches or sharp boundaries are important.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 16
+        }
+    },
+    {
+        "content": "for the centre pixel.\nBusiness meaning: A business may use mean filtering to smooth mild noise, but should avoid it when tiny\nscratches or sharp boundaries are important.\n67. Median filter\nIn easy words: A median filter sorts the pixel values in a neighbourhood and replaces the centre pixel\nwith the middle value. It is especially useful for salt-and-pepper noise and often preserves edges better\nthan averaging filters.\nSimple example: For nine values, sort them and select the fifth value as the median.\nBusiness meaning: A barcode scanning system can use median filtering to remove isolated black and\nwhite dots while keeping the barcode edges clearer.\n68. Gaussian filter\nIn easy words: A Gaussian filter uses a weighted average based on a Gaussian distribution. Pixels near\nthe centre receive higher weights than pixels farther away. It smooths images and reduces some\nhigh-frequency noise, but also introduces blur.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 16
+        }
+    },
+    {
+        "content": "the centre receive higher weights than pixels farther away. It smooths images and reduces some\nhigh-frequency noise, but also introduces blur.\nSimple example: A 3 × 3 Gaussian kernel gives more importance to the centre pixel and nearby pixels.\nBusiness meaning: A manufacturer can apply Gaussian smoothing before edge detection to reduce\nrandom noise that may create false edges.\n69. Sharpening filters\nIn easy words: Sharpening filters emphasize edges and fine details. They can make boundaries look\nclearer, but they may also amplify noise if used too strongly.\nSimple example: A slightly soft product label may look clearer after sharpening.\nBusiness meaning: A quality team can sharpen an image before inspecting fine markings, but should\ncompare it with the original to ensure noise is not mistaken for a defect.\n70. Laplacian filter\nIn easy words: The Laplacian filter responds to rapid changes in intensity in different directions. It is",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 16
+        }
+    },
+    {
+        "content": "70. Laplacian filter\nIn easy words: The Laplacian filter responds to rapid changes in intensity in different directions. It is\nused for edge information and can contribute to sharpening.\nSimple example: Strong changes between a dark line and a light background create a strong Laplacian\nresponse.\nBusiness meaning: A company may use Laplacian-based processing to highlight edges around\ncomponents, labels or surface defects.\n71. Unsharp Mask\nIn easy words: Unsharp masking creates a blurred version of the image, subtracts it from the original to\nform a detail mask, and adds some of that mask back to the original. This increases the appearance of\nsharpness.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 16
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 17\nSimple example: The method compares the original photo with a slightly blurred copy and strengthens the\ndetails that differ.\nBusiness meaning: An online retailer may use mild unsharp masking to make product images appear\nclearer, while avoiding halos around edges.\n72. High-boost filtering\nIn easy words: High-boost filtering is a sharpening method that adds an amplified detail component back\nto the original image. It can enhance fine details more strongly than basic sharpening.\nSimple example: A surface image with faint markings may show stronger detail after high-boost filtering.\nBusiness meaning: A manufacturer may use it to make subtle surface patterns more visible, but excessive\nsharpening can amplify noise and create misleading details.\n73. Image restoration\nIn easy words: Image restoration attempts to recover or improve an image degraded by blur, noise or",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 17
+        }
+    },
+    {
+        "content": "sharpening can amplify noise and create misleading details.\n73. Image restoration\nIn easy words: Image restoration attempts to recover or improve an image degraded by blur, noise or\nother unwanted effects. It focuses on reducing the effect of degradation rather than simply making an\nimage look attractive.\nSimple example: A scanned document with noise is cleaned before its text is read.\nBusiness meaning: A hospital may restore a noisy scan to support review. Restoration cannot guarantee\nthat lost details will be recovered, so acquisition quality and expert review remain important.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 17
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 18\nUNIT 3 – NOISE, MORPHOLOGY AND OBJECT\nDETECTION\nSessions 11–14 | Understand why images become noisy, how to clean them, how to refine object\nshapes, and how a computer identifies objects.\nSESSION 11 & 12 – IMAGE NOISE AND MORPHOLOGICAL\nOPERATIONS\n74. What is image noise?\nIn easy words: Image noise is an unwanted random disturbance added to an image during capture,\ntransmission or storage. It changes pixel values in a way that does not represent the real scene. It is\nsimilar to static in audio.\nSimple example: A CCTV image captured in low light may look grainy, with random dots and unclear\nedges.\nBusiness meaning: Noise can hide product marks, reduce classification accuracy, make object detection\nunreliable and cause errors in text recognition.\n75. Why does image noise happen?\nIn easy words: Noise can come from imperfect camera sensors, poor or changing lighting, electronic",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 18
+        }
+    },
+    {
+        "content": "unreliable and cause errors in text recognition.\n75. Why does image noise happen?\nIn easy words: Noise can come from imperfect camera sensors, poor or changing lighting, electronic\ncircuits, faulty cables, transmission, compression, dust, fog, reflections, vibration and environmental\nconditions.\nSimple example: A camera in a dark warehouse may increase sensor sensitivity and produce a grainy\nimage.\nBusiness meaning: A business should identify the source of noise. Improving lighting or camera position\nmay solve the problem better than applying stronger filters afterwards.\n76. What does noise do to an image?\nIn easy words: Noise can hide fine details, reduce contrast, create false edges and change pixel intensity\nunpredictably. This can affect thresholding, edge detection, colour segmentation, feature extraction,\nOCR and object detection.\nSimple example: A noisy package label may cause a barcode reader to miss lines or read the wrong code.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 18
+        }
+    },
+    {
+        "content": "OCR and object detection.\nSimple example: A noisy package label may cause a barcode reader to miss lines or read the wrong code.\nBusiness meaning: Poor image quality can lead to missed defects, incorrect stock counts, extra manual\nwork and unreliable business decisions.\n77. Warning signs of noise\nIn easy words: Common warning signs include blurry contours, random dots, grainy texture, unstable\nshadows, wiggly edges and incorrect colours in some pixels.\nSimple example: A photo of a plain wall should look smooth, but a noisy photo may show random grain\nacross the wall.\nBusiness meaning: A technician can inspect these signs to decide which preprocessing method may be\nappropriate.\n78. Types of image noise\nIn easy words: Common noise types include Gaussian noise, salt-and-pepper noise and speckle noise.\nThey look different and may require different reduction methods.\nSimple example: Gaussian noise looks like random grain. Salt-and-pepper noise appears as isolated black",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 18
+        }
+    },
+    {
+        "content": "They look different and may require different reduction methods.\nSimple example: Gaussian noise looks like random grain. Salt-and-pepper noise appears as isolated black\nand white dots. Speckle noise looks like grainy or patchy variation and often occurs in radar or ultrasound\nimages.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 18
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 19\nBusiness meaning: Correctly identifying the noise type helps a business choose a suitable filter and avoid\nremoving useful image details.\nNoise type How it looks / behaves Possible source / suitable approach\nGaussian Random grain-like intensity variation Sensor or low-light noise; Gaussian or other\ndenoising methods\nSalt-and-Pepper Isolated black and white dots Dead pixels or transmission errors; median filter\nSpeckle Grainy or patchy variation, often\nmultiplicative\nRadar / ultrasound; specialised methods may be\nneeded\n79. Gaussian noise\nIn easy words: Gaussian noise is random variation in pixel intensity that is often modelled using a\nGaussian (bell-shaped) probability distribution. It may appear as grain across the image.\nSimple example: A low-light camera image may show random brightness variation across many pixels.\nBusiness meaning: A business can use denoising methods such as Gaussian smoothing when appropriate,",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 19
+        }
+    },
+    {
+        "content": "Simple example: A low-light camera image may show random brightness variation across many pixels.\nBusiness meaning: A business can use denoising methods such as Gaussian smoothing when appropriate,\nbut should check that important fine details are not blurred.\n80. Salt-and-Pepper noise\nIn easy words: Salt-and-pepper noise creates isolated pixels that are unusually black or white compared\nwith their neighbours.\nSimple example: A scanned label may contain scattered black and white dots.\nBusiness meaning: A warehouse can apply median filtering to clean the label before barcode or text\nrecognition.\n81. Speckle noise\nIn easy words: Speckle noise is a grainy or patchy form of noise that often behaves multiplicatively. It is\ncommon in some radar and ultrasound images.\nSimple example: An ultrasound image may contain a speckled texture.\nBusiness meaning: A medical or remote-sensing workflow may require a specialised speckle-reduction",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 19
+        }
+    },
+    {
+        "content": "Simple example: An ultrasound image may contain a speckled texture.\nBusiness meaning: A medical or remote-sensing workflow may require a specialised speckle-reduction\nmethod, selected carefully so real structures are not removed.\n82. Mean, median and Gaussian filtering – comparison\nIn easy words: These filters use neighbouring pixels in different ways. Mean uses an average, median\nuses the middle sorted value, and Gaussian uses a weighted average. Their results are not\ninterchangeable.\nSimple example: For scattered black and white dots, median filtering is usually a better first choice than\nmean filtering.\nBusiness meaning: A business should match the filter to the noise type. A wrong filter can blur important\ndefects or make the image less useful.\nFilter How it calculates Strength / limitation\nMean Average of neighbourhood values Simple smoothing; can blur edges\nMedian Middle value after sorting Good for salt-and-pepper noise; often preserves\nedges better",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 19
+        }
+    },
+    {
+        "content": "Mean Average of neighbourhood values Simple smoothing; can blur edges\nMedian Middle value after sorting Good for salt-and-pepper noise; often preserves\nedges better\nGaussian Weighted average; centre has higher weight Smooths random/high-frequency noise; can blur\ndetail",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 19
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 20\n83. Gaussian filtering for noise reduction\nIn easy words: Gaussian filtering smooths an image by replacing pixel values with a weighted average of\nnearby pixels. The centre and nearby pixels receive higher weights. It is often used before edge\ndetection or segmentation.\nSimple example: A grainy camera image is slightly blurred so random variations become less prominent.\nBusiness meaning: A factory may use Gaussian filtering before detecting edges on a product. The strength\nmust be controlled because a tiny crack could also be blurred.\n84. Median filtering for noise reduction\nIn easy words: Median filtering replaces a pixel with the median of the values in a surrounding\nneighbourhood. It is non-linear and is especially effective for salt-and-pepper noise.\nSimple example: If a neighbourhood contains values 10, 11, 12, 13, 14, 15, 16, 17 and 255, the median is\n14. The isolated value 255 does not dominate the result.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 20
+        }
+    },
+    {
+        "content": "Simple example: If a neighbourhood contains values 10, 11, 12, 13, 14, 15, 16, 17 and 255, the median is\n14. The isolated value 255 does not dominate the result.\nBusiness meaning: A document-processing company can use median filtering to remove scattered dots\nfrom scanned forms while keeping character edges reasonably clear.\n85. What are morphological operations?\nIn easy words: Morphological operations process the shape and structure of objects in an image using a\nsmall shape called a structuring element. They are commonly applied to binary images, where\nforeground and background are represented by different pixel values.\nSimple example: A binary mask may show a product as white and the background as black. Morphology\ncan remove tiny spots or fill small gaps in the white object.\nBusiness meaning: A retail system can refine product masks before measuring product size, counting\nitems or analysing boundaries.\n86. Structuring element",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 20
+        }
+    },
+    {
+        "content": "Business meaning: A retail system can refine product masks before measuring product size, counting\nitems or analysing boundaries.\n86. Structuring element\nIn easy words: A structuring element is a small shape or kernel used to examine the neighbourhood\naround each pixel during a morphological operation. Its size and shape affect the result.\nSimple example: A 3 × 3 square or a small circular neighbourhood can be used as a structuring element.\nBusiness meaning: A company should select a structuring element that matches the size and shape of the\ndefects or gaps it wants to remove.\n87. Erosion\nIn easy words: Erosion shrinks the foreground region in a binary image. It removes pixels from object\nboundaries. It can remove small white noise or separate objects that are touching, but excessive erosion\ncan destroy small objects.\nSimple example: A thick white shape becomes thinner after erosion.\nBusiness meaning: A packaging system may use erosion to remove tiny white spots around a detected",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 20
+        }
+    },
+    {
+        "content": "can destroy small objects.\nSimple example: A thick white shape becomes thinner after erosion.\nBusiness meaning: A packaging system may use erosion to remove tiny white spots around a detected\nlabel. It must ensure the label itself is not made too small.\n88. Dilation\nIn easy words: Dilation expands the foreground region. It adds pixels around object boundaries and can\nconnect broken parts or fill small gaps. Too much dilation may merge separate objects.\nSimple example: A thin white line becomes thicker after dilation.\nBusiness meaning: A document system may use dilation to reconnect broken strokes in printed characters\nbefore text recognition.\n89. Opening\nIn easy words: Opening is erosion followed by dilation. It can remove small bright foreground objects or\nnoise while keeping larger objects more intact.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 20
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 21\nSimple example: Small white dots on a black background may disappear after opening.\nBusiness meaning: A factory can use opening to remove tiny isolated white noise from a binary defect\nmask before measuring the actual defect.\n90. Closing\nIn easy words: Closing is dilation followed by erosion. It can fill small dark holes inside foreground\nobjects and close narrow gaps.\nSimple example: A white object with tiny black holes may become more complete after closing.\nBusiness meaning: A retail system can use closing to fill small gaps in a detected product region before\nmeasuring its area.\nOperation Sequence Main effect\nErosion Erosion only Shrinks foreground\nDilation Dilation only Grows foreground\nOpening Erosion → Dilation Removes small bright foreground noise\nClosing Dilation → Erosion Fills small dark holes and gaps\n91. Applications and risks of morphology",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 21
+        }
+    },
+    {
+        "content": "Opening Erosion → Dilation Removes small bright foreground noise\nClosing Dilation → Erosion Fills small dark holes and gaps\n91. Applications and risks of morphology\nIn easy words: Morphological operations can remove small artifacts, refine boundaries, separate\ntouching objects, fill small holes and support shape analysis. Incorrect use can remove real small\nobjects, break boundaries or merge neighbouring objects.\nSimple example: If two product masks are very close, dilation may join them into one region. Erosion may\nseparate them but could also remove a thin part of either product.\nBusiness meaning: A business should test the operation on representative images and inspect whether it\npreserves the objects that matter.\nSESSION 13 & 14 – SEGMENTATION AND OBJECT DETECTION\n92. What is image segmentation?\nIn easy words: Image segmentation divides an image into meaningful regions or groups of pixels. It\nhelps separate an object from its background or separate different object categories.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 21
+        }
+    },
+    {
+        "content": "In easy words: Image segmentation divides an image into meaningful regions or groups of pixels. It\nhelps separate an object from its background or separate different object categories.\nSimple example: In a shelf image, segmentation can identify the pixels belonging to products and\nseparate them from the shelf background.\nBusiness meaning: A retailer can use segmentation to estimate shelf space, measure product regions or\nprepare objects for later analysis.\n93. Types of segmentation\nIn easy words: The common types covered are binary, multi-class and instance segmentation. They\ndiffer in how many categories or individual objects they separate.\nSimple example: Binary: product versus background. Multi-class: bottle, box and can. Instance: bottle 1\nand bottle 2 are kept as separate individual objects.\nBusiness meaning: A business chooses the segmentation type based on the required output. Counting",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 21
+        }
+    },
+    {
+        "content": "and bottle 2 are kept as separate individual objects.\nBusiness meaning: A business chooses the segmentation type based on the required output. Counting\nindividual bottles needs instance-level separation; separating products from a background may need\nbinary segmentation.\nType Meaning Example\nBinary segmentation Two groups: foreground and background Product pixels versus shelf background",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 21
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 22\nType Meaning Example\nMulti-class\nsegmentation\nMore than two pixel categories Bottle, box and can regions\nInstance\nsegmentation\nSeparates each individual object Bottle A and Bottle B as separate objects\n94. What is thresholding?\nIn easy words: Thresholding compares pixel intensity with a selected value called a threshold. Pixels are\nassigned to one group or another based on that comparison. It is often used to create a binary image.\nSimple example: If the threshold is 120, pixels above 120 may become white and pixels at or below 120\nmay become black, depending on the chosen rule.\nBusiness meaning: A logistics company can separate dark text from a light package label before reading\nit.\n95. Global thresholding\nIn easy words: Global thresholding uses one threshold value for the whole image. It works best when\nlighting is reasonably uniform and the object and background have clearly different intensities.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 22
+        }
+    },
+    {
+        "content": "In easy words: Global thresholding uses one threshold value for the whole image. It works best when\nlighting is reasonably uniform and the object and background have clearly different intensities.\nSimple example: A document scanned under even lighting can be separated into dark text and a light\npage using one threshold.\nBusiness meaning: A company can use global thresholding for consistent, evenly lit documents or product\nimages.\n96. Adaptive thresholding\nIn easy words: Adaptive thresholding calculates different threshold values for different local areas of the\nimage. It is useful when lighting is uneven or shadows appear.\nSimple example: A photographed page has one bright side and one dark side. Local thresholds can handle\nthe difference better than one global value.\nBusiness meaning: A bank processing photographed forms may use adaptive thresholding when pages\nhave shadows or uneven illumination.\n97. Otsu's thresholding",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 22
+        }
+    },
+    {
+        "content": "Business meaning: A bank processing photographed forms may use adaptive thresholding when pages\nhave shadows or uneven illumination.\n97. Otsu's thresholding\nIn easy words: Otsu's method automatically selects a global threshold based on the image histogram. It\nchooses a threshold that separates two intensity groups as effectively as possible under its\nassumptions.\nSimple example: If an image histogram has two main groups, one for dark text and one for a bright\nbackground, Otsu's method can estimate a useful dividing threshold.\nBusiness meaning: A document-processing business can use Otsu's method to reduce the need to choose\na threshold manually when the image has suitable intensity groups.\nThreshold method How it works Best suited to\nGlobal One threshold for the whole image Mostly uniform lighting\nAdaptive Different local thresholds Uneven lighting and shadows\nOtsu Automatically selects a global threshold using\nhistogram information\nImages with separable intensity groups",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 22
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 23\n98. When thresholding can fail\nIn easy words: Thresholding may fail when lighting is uneven, the background is complex, objects\noverlap, the object and background have similar brightness, or strong shadows and reflections are\npresent.\nSimple example: A dark bottle on a dark shelf may have nearly the same intensity as the background, so a\nsimple threshold cannot separate it well.\nBusiness meaning: A business may need better lighting, colour-space conversion, adaptive thresholding,\nsegmentation models or manual review.\n99. What is a contour?\nIn easy words: A contour is a curve that joins points along the boundary of an object. It represents the\nobject's outline and can be used to analyse shape, area and location.\nSimple example: The outline around a white object in a binary image can be detected as a contour.\nBusiness meaning: A manufacturer can use contours to measure the outline of a component and identify\nunusual shapes or defects.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 23
+        }
+    },
+    {
+        "content": "Business meaning: A manufacturer can use contours to measure the outline of a component and identify\nunusual shapes or defects.\n100. Basic steps for contour detection\nIn easy words: A common workflow is to convert the image to grayscale, apply thresholding, reduce\nnoise, find contours, and then draw or analyse the detected contours.\nSimple example: A camera image of coins can be converted to grayscale, thresholded, cleaned and then\nprocessed to find each coin's outline.\nBusiness meaning: A retailer can count separate circular products or a manufacturer can measure\ncomponent boundaries.\nContour workflow\nOriginal image → Grayscale → Thresholding → Noise removal → Find contours → Draw / measure contours\n101. What is a bounding box?\nIn easy words: A bounding box is a rectangle drawn around a detected object. It describes the\napproximate location and size of the object. It is commonly represented by x and y coordinates plus\nwidth and height, or by minimum and maximum corner coordinates.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 23
+        }
+    },
+    {
+        "content": "approximate location and size of the object. It is commonly represented by x and y coordinates plus\nwidth and height, or by minimum and maximum corner coordinates.\nSimple example: A box around a bottle shows where the bottle is located in the shelf image.\nBusiness meaning: A retail system can use bounding boxes to locate and count products or crop each\nproduct for closer inspection.\n102. Classification, detection and segmentation\nIn easy words: Classification assigns a label to an image or object. Detection identifies the object and its\nlocation, usually with a bounding box. Segmentation identifies the object region at pixel level.\nSimple example: Classification: this image contains a dog. Detection: this dog is here, inside a box.\nSegmentation: these exact pixels belong to the dog.\nBusiness meaning: A hospital may use classification to label a scan, detection to locate a region, and\nsegmentation when the exact boundary of a structure is required.\nTask Main question Typical output",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 23
+        }
+    },
+    {
+        "content": "segmentation when the exact boundary of a structure is required.\nTask Main question Typical output\nClassification What is in the image? Class label\nObject detection What objects are present and where? Class label + bounding box\nSegmentation Which pixels belong to each region/object? Pixel-level mask",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 23
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 24\n103. Object detection\nIn easy words: Object detection is a computer vision technique that identifies objects in an image or\nvideo and determines their locations. It answers two questions: what objects are present, and where are\nthey located?\nSimple example: A road camera identifies four cars, three pedestrians and two bicycles, with a bounding\nbox around each detected object.\nBusiness meaning: A traffic authority can estimate traffic density and identify congestion. A retailer can\ncount products and locate empty shelf areas.\n104. Object detection versus object tracking\nIn easy words: Object detection identifies objects in an individual image or video frame. Object tracking\nattempts to maintain the identity of an object across multiple video frames.\nSimple example: A camera detects a person in each frame. Tracking connects those detections and\nfollows the same person as they move.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 24
+        }
+    },
+    {
+        "content": "Simple example: A camera detects a person in each frame. Tracking connects those detections and\nfollows the same person as they move.\nBusiness meaning: A shopping mall may use detection to count people in a frame and tracking to\nunderstand movement through different areas.\n105. How an object detector works – broad pipeline\nIn easy words: An object detector receives an image, extracts visual features, predicts possible object\nclasses and locations, assigns confidence scores, and filters duplicate predictions. The final output\nusually contains labels, bounding boxes and confidence values.\nSimple example: A shelf image enters the model. The model finds possible bottles and boxes, assigns\nlabels and confidence scores, and returns boxes around the objects.\nBusiness meaning: A business should check the complete pipeline, not only the model name. Camera\nquality, training data, processing speed and post-processing all affect results.\nSimplified object-detection workflow",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 24
+        }
+    },
+    {
+        "content": "quality, training data, processing speed and post-processing all affect results.\nSimplified object-detection workflow\nImage → Pre-processing → Feature extraction / model → Class + bounding box + confidence → Remove\nduplicate boxes → Final detections\n106. Confidence score\nIn easy words: A confidence score indicates how strongly a model supports a particular detection. A\nhigher score usually means the model is more confident, but it does not guarantee that the detection is\ncorrect.\nSimple example: A model may label a box as a bottle with a confidence score of 0.92.\nBusiness meaning: A retailer can set a confidence threshold for automatic actions and send uncertain\ndetections for human review.\n107. Non-Maximum Suppression (NMS)\nIn easy words: NMS removes redundant overlapping boxes that likely refer to the same object. It\ngenerally keeps the highest-scoring box and suppresses other boxes that overlap too much with it,\naccording to an overlap threshold.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 24
+        }
+    },
+    {
+        "content": "generally keeps the highest-scoring box and suppresses other boxes that overlap too much with it,\naccording to an overlap threshold.\nSimple example: If three boxes are drawn around one bottle, NMS may keep the box with the strongest\nconfidence and remove the duplicates.\nBusiness meaning: NMS helps a shelf-monitoring system avoid counting one product several times. It\nshould not remove two boxes that represent two genuinely different nearby products.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 24
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 25\n108. Intersection over Union (IoU)\nIn easy words: IoU measures how much a predicted bounding box overlaps with the correct reference\nbox. It is calculated as the area of intersection divided by the area of union. A higher IoU means greater\noverlap.\nSimple example: If a predicted box closely matches the true object box, the intersection is large compared\nwith the union.\nBusiness meaning: A business evaluating a detection system can use IoU to decide whether the predicted\nlocations are accurate enough for its task.\n109. Traditional method: Haar Cascade\nIn easy words: Haar Cascade is a traditional object-detection approach that uses Haar-like features,\nintegral images, AdaBoost and a cascade of classifiers. It became widely known for face detection. It\nscans an image at different window sizes and checks light-dark patterns.\nSimple example: A webcam application can use a Haar Cascade classifier to detect a face.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 25
+        }
+    },
+    {
+        "content": "scans an image at different window sizes and checks light-dark patterns.\nSimple example: A webcam application can use a Haar Cascade classifier to detect a face.\nBusiness meaning: It may be useful for simple face-detection tasks, but can be sensitive to lighting,\norientation and complex backgrounds.\n110. HOG – Histogram of Oriented Gradients\nIn easy words: HOG describes an object's shape by measuring the directions of intensity gradients in\nsmall image regions. The resulting feature descriptor can be passed to a classifier such as an SVM.\nSimple example: A pedestrian detector can use edge and shape patterns to distinguish a person from the\nbackground.\nBusiness meaning: HOG can support basic pedestrian detection, but manually designed features may\nstruggle with complex real-world variation.\n111. CNN – Convolutional Neural Network\nIn easy words: A CNN is a neural network designed to process grid-like data, especially images. It learns",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 25
+        }
+    },
+    {
+        "content": "struggle with complex real-world variation.\n111. CNN – Convolutional Neural Network\nIn easy words: A CNN is a neural network designed to process grid-like data, especially images. It learns\nvisual patterns from training examples. Early layers may learn edges and textures, while deeper layers\ncan learn shapes and more complex patterns.\nSimple example: A CNN trained on product images may learn visual features that help distinguish bottles\nfrom boxes.\nBusiness meaning: A business can use CNN-based systems for more flexible visual recognition, but needs\nsuitable training data, computing resources and monitoring.\nCNN component Simple role\nConvolution layer Extracts visual patterns\nActivation function Allows the network to learn non-linear patterns\nPooling / downsampling Reduces spatial dimensions\nFeature maps Store learned visual patterns\nPrediction layers Help produce class and location outputs\n112. Two-stage object detectors: R-CNN family",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 25
+        }
+    },
+    {
+        "content": "Pooling / downsampling Reduces spatial dimensions\nFeature maps Store learned visual patterns\nPrediction layers Help produce class and location outputs\n112. Two-stage object detectors: R-CNN family\nIn easy words: Two-stage detectors first identify possible regions of interest and then classify and refine\nthose regions. Examples include R-CNN, Fast R-CNN, Faster R-CNN and Mask R-CNN.\nSimple example: The system first proposes regions that may contain objects, then analyses those regions\nmore carefully.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 25
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 26\nBusiness meaning: Two-stage models can be useful when detailed localisation is important, although they\nmay require more computation and can be slower than many one-stage detectors.\nModel Main contribution\nR-CNN Uses region proposals and CNN features\nFast R-CNN Shares CNN computation to improve efficiency\nFaster R-CNN Introduces a Region Proposal Network\nMask R-CNN Extends detection with instance segmentation masks\n113. One-stage object detectors\nIn easy words: One-stage detectors predict object classes and bounding boxes directly, without a\nseparate region-proposal stage. Examples include YOLO, SSD and RetinaNet. They are often designed\nfor efficient or real-time detection.\nSimple example: A camera system processes a frame and predicts several object boxes and classes in one\nmodel pass.\nBusiness meaning: One-stage models can suit traffic monitoring, retail analytics and industrial inspection",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 26
+        }
+    },
+    {
+        "content": "model pass.\nBusiness meaning: One-stage models can suit traffic monitoring, retail analytics and industrial inspection\nwhere speed matters. Accuracy still depends on the model, data, object size and conditions.\n114. YOLO – You Only Look Once\nIn easy words: YOLO is a well-known family of one-stage object detectors. It predicts object locations\nand classes in a single network pass and is popular for real-time computer vision applications.\nSimple example: A store camera can use a YOLO model to detect bottles, boxes and cans in a shelf image.\nBusiness meaning: A retailer can use YOLO for fast shelf monitoring. It should test small products,\nocclusion, lighting changes and false detections before using the output for stock decisions.\n115. Simplified YOLO architecture\nIn easy words: A simplified YOLO architecture is often explained using three parts: backbone, neck and\ndetection head. The backbone extracts features, the neck combines information at different scales, and",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 26
+        }
+    },
+    {
+        "content": "detection head. The backbone extracts features, the neck combines information at different scales, and\nthe detection head predicts boxes, classes and confidence-related scores.\nSimple example: The backbone learns visual information from a product image; the neck combines\ndetails; the head predicts where each product is and what it is.\nBusiness meaning: Understanding these parts helps a business team discuss how a detector processes\nimages and why detecting very small objects may be challenging.\nPart Role\nBackbone Extracts features from the image\nNeck Combines features from different scales\nDetection head Predicts bounding boxes, classes and confidence-related scores\n116. Other important detection models\nIn easy words: Other models include SSD, RetinaNet, DETR and Mask R-CNN. They use different designs\nand trade-offs.\nSimple example: SSD is a single-shot detector. RetinaNet uses focal loss to address class imbalance. DETR",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 26
+        }
+    },
+    {
+        "content": "and trade-offs.\nSimple example: SSD is a single-shot detector. RetinaNet uses focal loss to address class imbalance. DETR\nuses a Transformer-based approach. Mask R-CNN combines object detection with instance masks.\nBusiness meaning: A company should compare models using its own images, accuracy needs, speed\nrequirements and available hardware rather than selecting only by popularity.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 26
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 27\nModel Key idea / typical relevance\nSSD Single-shot detection using multiple feature scales\nRetinaNet Uses focal loss to address class imbalance\nDETR Transformer-based object detection\nMask R-CNN Object detection plus instance segmentation\n117. One-stage versus two-stage detectors\nIn easy words: One-stage detectors predict objects directly and are often faster. Two-stage detectors\nfirst propose regions and then classify them, and may provide strong localisation in some settings but\noften need more computation.\nSimple example: A traffic camera may prioritize real-time speed. A specialised inspection task may accept\nslower processing if detailed localisation is important.\nBusiness meaning: The best choice depends on the business need: speed, accuracy, object size, hardware,\ncost and risk.\nConsideration One-stage Two-stage\nProcess Direct prediction Region proposals, then classification\nTypical speed Often faster Often slower",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 27
+        }
+    },
+    {
+        "content": "cost and risk.\nConsideration One-stage Two-stage\nProcess Direct prediction Region proposals, then classification\nTypical speed Often faster Often slower\nReal-time use Often suitable Depends on implementation\nTypical use Traffic, retail analytics Detailed or specialised localisation\n118. Evaluating object detection\nIn easy words: A detection system must be evaluated because it may miss real objects, detect\nbackground as an object, assign wrong labels, draw inaccurate boxes or detect the same object more\nthan once.\nSimple example: A warehouse model predicts 100 objects, but some may be false detections and some\nactual objects may be missed.\nBusiness meaning: A business should measure errors before trusting automated counts, inspections or\nsafety alerts.\n119. True Positive, False Positive and False Negative\nIn easy words: A True Positive (TP) is a correct detection. A False Positive (FP) is an incorrect detection. A",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 27
+        }
+    },
+    {
+        "content": "safety alerts.\n119. True Positive, False Positive and False Negative\nIn easy words: A True Positive (TP) is a correct detection. A False Positive (FP) is an incorrect detection. A\nFalse Negative (FN) is an actual object that the model missed. These concepts help explain precision\nand recall.\nSimple example: A real bottle correctly detected is TP. A shadow detected as a bottle is FP. A bottle\npresent but not detected is FN.\nBusiness meaning: A retailer may care about false positives because they trigger unnecessary checks, and\nfalse negatives because missed products can cause stock errors.\nTerm Meaning Example\nTP Correctly detected object A bottle correctly identified\nFP Incorrect detection A shadow identified as a bottle\nFN Actual object missed A bottle is present but not detected",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 27
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 28\nTerm Meaning Example\nTN Background correctly treated as background Not usually counted as simply as in ordinary\nimage-level classification\n120. Precision\nIn easy words: Precision measures, out of all objects predicted as positive, how many predictions were\ncorrect. Formula: Precision = TP / (TP + FP). High precision means fewer false detections.\nSimple example: If a system predicts 10 bottles and 8 are actually bottles, precision is 8/10 = 0.80 or 80%.\nBusiness meaning: High precision is useful when false alerts are expensive, such as sending staff to\ninspect a shelf that is not actually empty.\n121. Recall\nIn easy words: Recall measures, out of all actual objects, how many the system successfully detected.\nFormula: Recall = TP / (TP + FN). High recall means fewer missed objects.\nSimple example: If there are 10 actual bottles and the system detects 8, recall is 8/10 = 0.80 or 80%.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 28
+        }
+    },
+    {
+        "content": "Formula: Recall = TP / (TP + FN). High recall means fewer missed objects.\nSimple example: If there are 10 actual bottles and the system detects 8, recall is 8/10 = 0.80 or 80%.\nBusiness meaning: High recall is important when missing an object is costly, such as missing a defect or\nan item that needs replenishment.\n122. mAP – mean Average Precision\nIn easy words: mAP summarizes Average Precision across object classes and, depending on the\nevaluation setup, across different IoU thresholds. It is a widely used overall metric for object detection.\nSimple example: A detector may be evaluated across bottle, box and can classes, then the average\nprecision values are combined.\nBusiness meaning: A retailer can compare detection models using mAP, but should also review class-wise\nperformance, precision, recall and real-world business errors.\nA simple business interpretation of precision and recall",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 28
+        }
+    },
+    {
+        "content": "performance, precision, recall and real-world business errors.\nA simple business interpretation of precision and recall\nIf a safety inspection system has low recall, it may miss real defects. If it has low precision, it may report\nmany false defects. The company must decide which error is more costly and choose an appropriate\nbalance.\n123. Common object-detection problems\nIn easy words: Detection may be affected by noise, shadows, reflections, touching objects, overlapping\nobjects, blur, incomplete boundaries, uneven lighting and similar foreground/background brightness.\nSimple example: Two bottles touching each other may be detected as one object. A shadow may be\ndetected as a product.\nBusiness meaning: A business should improve camera placement and lighting, prepare representative\ntraining data, and include human review for uncertain or high-impact cases.\n124. Object detection in Python – conceptual example",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 28
+        }
+    },
+    {
+        "content": "training data, and include human review for uncertain or high-impact cases.\n124. Object detection in Python – conceptual example\nIn easy words: A Python workflow commonly loads an image, prepares it for a model, runs object\ndetection, and displays or saves the results. Exact code depends on the library and model being used.\nSimple example: A YOLO-based workflow can return class labels, confidence scores and bounding boxes\nfor products in a shelf photo.\nBusiness meaning: A retailer can connect detections to inventory records, but should validate the model\nand avoid automatically changing stock records from unverified predictions.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 28
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 29\nPUTTING THE CONCEPTS TOGETHER\nA complete business workflow shows how the concepts connect. The example below uses a supermarket\nshelf-monitoring system.\nCASE STUDY – SMART SUPERMARKET SHELF MONITORING\nBusiness problem: A supermarket has many shelves. Staff cannot manually inspect every shelf\ncontinuously. The company wants to identify products, count them and detect empty spaces using\ncamera images.\nStep Image-processing concept What the system does\n1. Capture Image acquisition Camera captures shelf images with suitable focus and lighting.\n2. Store Image format and\nrepresentation\nImage is saved in a suitable format and resolution.\n3. Prepare Resize, crop, rotate Image is aligned and prepared for analysis.\n4. Improve Colour conversion, histogram,\nfilters\nBrightness and noise are handled where necessary.\n5. Separate Thresholding / segmentation Products or shelf regions are separated from the background.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 29
+        }
+    },
+    {
+        "content": "4. Improve Colour conversion, histogram,\nfilters\nBrightness and noise are handled where necessary.\n5. Separate Thresholding / segmentation Products or shelf regions are separated from the background.\n6. Detect Object detection model Model identifies product classes and locations.\n7. Clean\noutput\nBounding boxes and NMS Duplicate overlapping predictions are removed.\n8. Measure Precision, recall, mAP Model quality is evaluated before deployment.\n9. Act Business decision Staff receive a list of shelves that may need checking or\nreplenishment.\nBusiness value\n• Faster shelf checking because cameras can monitor many shelves.\n• Better inventory visibility when products are detected reliably.\n• Less repetitive manual inspection, allowing staff to focus on exceptions.\n• Potential reduction in out-of-stock situations when detections are connected to a replenishment\nprocess.\n• More consistent reporting when camera conditions and model performance are monitored.\nImportant limitation",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 29
+        }
+    },
+    {
+        "content": "process.\n• More consistent reporting when camera conditions and model performance are monitored.\nImportant limitation\nA camera system can make mistakes. Occlusion, poor lighting, reflections, similar packaging and low\nresolution can reduce accuracy. The business should validate results, monitor performance and allow\nhuman confirmation for uncertain detections.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 29
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 30\nHOW TO CHOOSE THE RIGHT TECHNIQUE\nIf the problem says… Think about… Reason\nImage is too dark Brightness / histogram\nenhancement\nImprove visibility\nImage has low contrast Contrast stretching / histogram\nequalisation\nSpread intensity values\nImage is tilted Rotation / perspective correction Correct orientation or viewpoint\nNeed only one part of image Cropping / ROI Focus on relevant area\nImage must fit a website Resizing / compression Reduce dimensions or file size\nImage becomes blocky after\nenlargement\nInterpolation Estimate new pixel values\nNeed to select a colour HSV conversion Work with hue and saturation\nRandom grain is visible Denoising / Gaussian filtering Reduce random variation\nBlack and white dots appear Median filtering Remove salt-and-pepper noise\nTiny white spots in a mask Opening / erosion Remove small foreground noise\nSmall gaps in a mask Closing / dilation Connect or fill foreground",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 30
+        }
+    },
+    {
+        "content": "Tiny white spots in a mask Opening / erosion Remove small foreground noise\nSmall gaps in a mask Closing / dilation Connect or fill foreground\nNeed exact object pixels Segmentation Create a pixel-level region\nNeed object name and location Object detection Return class and bounding box\nDuplicate boxes appear NMS Suppress redundant predictions\nNeed to follow an object across\nframes\nObject tracking Maintain identity over time\nPYTHON MINI REFERENCE\n1. Read and display an image using OpenCV\nimport cv2\nimg = cv2.imread('image.jpg')\nif img is None:\n    print('Image not found')\nelse:\n    cv2.imshow('Original Image', img)\n    cv2.waitKey(0)\n    cv2.destroyAllWindows()\n2. Convert a colour image to grayscale\ngray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)\n3. Resize an image\nresized = cv2.resize(img, (500, 300))\n4. Rotate an image by 90 degrees clockwise\nrotated = cv2.rotate(img, cv2.ROTATE_90_CLOCKWISE)\n5. Apply Gaussian and median filters\ngaussian = cv2.GaussianBlur(img, (5, 5), 0)",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 30
+        }
+    },
+    {
+        "content": "4. Rotate an image by 90 degrees clockwise\nrotated = cv2.rotate(img, cv2.ROTATE_90_CLOCKWISE)\n5. Apply Gaussian and median filters\ngaussian = cv2.GaussianBlur(img, (5, 5), 0)\nmedian = cv2.medianBlur(img, 5)",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 30
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 31\n6. Apply thresholding to a grayscale image\n_, binary = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)\n7. Find contours\ncontours, hierarchy = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)\nThese are short reference patterns. Always check that the image loaded successfully, choose\nparameters suitable for the image, and display or save the output to verify the result.\nGLOSSARY – SIMPLE MEANINGS\nTerm Meaning\nPixel Smallest picture element in a digital image\nResolution Number of pixels in an image\nAspect ratio Width-to-height relationship\nBit depth Number of bits used to represent a pixel\nSampling Converting a continuous scene into pixel positions\nQuantisation Assigning discrete numeric intensity values\nMSE Average squared pixel difference\nPSNR Signal-to-noise ratio in decibels\nSSIM Similarity in brightness, contrast and structure\nROI Region of interest; selected part of an image",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 31
+        }
+    },
+    {
+        "content": "MSE Average squared pixel difference\nPSNR Signal-to-noise ratio in decibels\nSSIM Similarity in brightness, contrast and structure\nROI Region of interest; selected part of an image\nInterpolation Estimating new pixel values\nHistogram Graph of pixel intensity distribution\nFilter Operation that changes pixels using neighbourhood information\nNoise Unwanted random change in pixel values\nStructuring element Small shape used in morphological processing\nSegmentation Dividing an image into meaningful pixel regions\nContour Curve along an object's boundary\nBounding box Rectangle around a detected object\nConfidence score Model's confidence in a detection\nIoU Overlap between predicted and reference boxes\nNMS Method for removing duplicate overlapping detections\nPrecision Correct predictions out of all positive predictions\nRecall Detected actual objects out of all actual objects\nmAP Mean Average Precision across classes / evaluation thresholds\nFINAL LEARNING CHECKLIST",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 31
+        }
+    },
+    {
+        "content": "Recall Detected actual objects out of all actual objects\nmAP Mean Average Precision across classes / evaluation thresholds\nFINAL LEARNING CHECKLIST\n• I can explain what a digital image and pixel are.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 31
+        }
+    },
+    {
+        "content": "IPP • IMAGE PROCESSING USING PYTHON • 252C203\nPage 32\n• I can describe enhancement, restoration, analysis, compression and recognition.\n• I can compare JPEG, PNG and TIFF and explain lossy versus lossless compression.\n• I can explain resolution, aspect ratio, colour depth, pixel intensity and bit planes.\n• I can describe the image acquisition pipeline, including sampling and quantisation.\n• I can distinguish spatial and frequency domains and explain the Fourier Transform at a basic level.\n• I can explain MSE, PSNR and SSIM and interpret which direction is better.\n• I can explain the uses of PIL and OpenCV.\n• I can distinguish translation, rotation, scaling, shearing, reflection, cropping and resizing.\n• I can explain why interpolation is needed and compare nearest neighbour, bilinear and bicubic.\n• I can explain RGB, HSV and grayscale and when colour conversion is useful.\n• I can read a histogram and explain brightness, contrast stretching and histogram equalisation.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 32
+        }
+    },
+    {
+        "content": "• I can explain RGB, HSV and grayscale and when colour conversion is useful.\n• I can read a histogram and explain brightness, contrast stretching and histogram equalisation.\n• I can compare mean, median and Gaussian filters and explain sharpening filters.\n• I can identify Gaussian, salt-and-pepper and speckle noise.\n• I can explain erosion, dilation, opening and closing using a binary image.\n• I can distinguish binary, multi-class and instance segmentation.\n• I can compare global, adaptive and Otsu thresholding.\n• I can explain contours, bounding boxes, classification, detection and tracking.\n• I can describe Haar, HOG, CNN, R-CNN, YOLO, SSD, RetinaNet, DETR and Mask R-CNN at a basic level.\n• I can explain confidence score, IoU, NMS, TP, FP, FN, precision, recall and mAP.\nEND NOTE\nUse this notebook as a learning foundation. When you write it by hand, keep the definition first, then add\nthe example and business meaning underneath. For each new technique, try one small image in Python",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 32
+        }
+    },
+    {
+        "content": "the example and business meaning underneath. For each new technique, try one small image in Python\nand observe how the output changes. That practical habit will help the concepts stay clear beyond this\ncourse.",
+        "metadata": {
+            "source": "IPP_Full_Notebook_Notes_From_PPTs.pdf",
+            "page": 32
+        }
+    }
+]

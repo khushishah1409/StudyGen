@@ -1,5 +1,6 @@
 
 from pathlib import Path
+import json
 from pypdf import PdfReader
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -56,3 +57,23 @@ else:
         print(f"\n--- Chunk {i} ---")
         print("Page:", chunk.metadata["page"])
         print("Content:", chunk.page_content)
+
+    # Save chunks for retrieval
+    chunks_file = data_folder / "chunks.json"
+
+    with open(chunks_file, "w", encoding="utf-8") as file:
+        json.dump(
+            [
+                {
+                    "content": chunk.page_content,
+                    "metadata": chunk.metadata
+                }
+                for chunk in chunks
+            ],
+            file,
+            indent=4,
+            ensure_ascii=False
+        )
+
+    print("\nChunks saved successfully!")
+    print("Saved at:", chunks_file)
