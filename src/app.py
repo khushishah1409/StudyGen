@@ -76,3 +76,32 @@ if st.button("Explain Simply"):
 
     else:
         st.warning("Please enter a topic.")
+
+        # Flashcard Generation
+st.divider()
+st.header("🃏 Flashcard Generator")
+
+flashcard_topic = st.text_input(
+    "Enter a topic for flashcards:",
+    placeholder="Image Processing"
+)
+
+if st.button("Generate Flashcards"):
+    if flashcard_topic.strip():
+
+        with st.spinner("Creating flashcards..."):
+            try:
+                flashcards = generate_answer(
+                    "Create 5 study flashcards about " + flashcard_topic +
+                    " using the study material. Format each as "
+                    "Question: and Answer:. Keep answers short."
+                )
+
+                st.subheader("Your Flashcards")
+                st.write(flashcards)
+
+            except Exception as e:
+                st.error(f"Error: {e}")
+
+    else:
+        st.warning("Please enter a topic.")
