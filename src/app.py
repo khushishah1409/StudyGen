@@ -1,6 +1,6 @@
 
 import streamlit as st
-from summary import generate_answer
+from summary import generate_answer, generate_answer_with_sources
 
 # Page configuration
 st.set_page_config(
@@ -25,7 +25,7 @@ with st.sidebar:
     st.divider()
     st.info("Powered by Generative AI and RAG")
 
-# Question Answering
+# Question Answering with Source Verification
 st.divider()
 st.header("Ask Your Study Question")
 
@@ -38,9 +38,20 @@ if st.button("Generate Answer"):
     if query.strip():
         with st.spinner("Generating your answer..."):
             try:
-                answer = generate_answer(query)
+                result = generate_answer_with_sources(query)
+
                 st.subheader("StudyGen Answer")
-                st.write(answer)
+                st.markdown(result["answer"])
+
+                # Display retrieved source information
+                st.subheader("📚 Source Verification")
+
+                if result["sources"]:
+                    for i, source in enumerate(result["sources"], start=1):
+                        st.write(f"**Source {i}:** {source['source']}")
+                        st.write(f"**Page:** {source['page']}")
+                else:
+                    st.warning("No source information available.")
 
             except Exception as e:
                 st.error(f"Error: {e}")
@@ -137,7 +148,7 @@ if st.button("Generate MCQ Quiz"):
     else:
         st.warning("Please enter a topic.")
 
-        # Exam Paper Generator
+# Exam Paper Generator
 st.divider()
 st.header("📄 Exam Paper Generator")
 
@@ -149,7 +160,6 @@ exam_topic = st.text_input(
 
 if st.button("Generate Exam Paper"):
     if exam_topic.strip():
-
         with st.spinner("Preparing your exam paper..."):
             try:
                 exam_paper = generate_answer(
@@ -165,12 +175,10 @@ if st.button("Generate Exam Paper"):
 
             except Exception as e:
                 st.error(f"Error: {e}")
-
     else:
         st.warning("Please enter a topic.")
 
-
-        # Answer Self-Check
+# Answer Self-Check
 st.divider()
 st.header("📝 Answer Self-Check")
 
@@ -186,7 +194,6 @@ student_answer = st.text_area(
 
 if st.button("Evaluate My Answer"):
     if check_question.strip() and student_answer.strip():
-
         with st.spinner("Checking your answer..."):
             try:
                 evaluation = generate_answer(
@@ -211,6 +218,5 @@ if st.button("Evaluate My Answer"):
 
             except Exception as e:
                 st.error(f"Error: {e}")
-
     else:
         st.warning("Please enter both the question and your answer.")

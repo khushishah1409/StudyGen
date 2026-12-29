@@ -1,10 +1,11 @@
+
 from pathlib import Path
 from dotenv import load_dotenv
 import chromadb
 from sentence_transformers import SentenceTransformer
 from langchain_groq import ChatGroq
 
-# Locate project folder
+# Locate the project folder
 project_folder = Path(__file__).resolve().parent.parent
 
 # Load environment variables
@@ -29,20 +30,44 @@ llm = ChatGroq(
     temperature=0.2
 )
 
-# Function to generate an answer
-def generate_answer(query):
+
+# Retrieve relevant study material and source details
+def retrieve_sources(query):
 
     # Generate question embedding
     query_embedding = model.encode(query).tolist()
 
-    # Retrieve relevant study material
+    # Retrieve relevant chunks
     results = collection.query(
         query_embeddings=[query_embedding],
-        n_results=3
+        n_results=3,
+        include=["documents", "metadatas", "distances"]
     )
 
-    # Combine retrieved content
+    # Prepare retrieved content
     context = "\n\n".join(results["documents"][0])
+
+    # Collect source information
+    sources = []
+
+    for metadata in results["metadatas"][0]:
+
+        source_info = {
+            "source": metadata.get("source", "Not available"),
+            "page": metadata.get("page", "Not available")
+        }
+
+        if source_info not in sources:
+            sources.append(source_info)
+
+    return context, sources
+
+
+# Generate answer with source verification
+def generate_answer_with_sources(query):
+
+    # Retrieve study material and source details
+    context, sources = retrieve_sources(query)
 
     # Create prompt
     prompt = f"""
@@ -60,11 +85,32 @@ def generate_answer(query):
     # Generate answer using Groq
     response = llm.invoke(prompt)
 
-    return response.content
+    return {
+        "answer": response.content,
+        "sources": sources
+    }
+
+
+# Existing function used by other StudyGen features
+def generate_answer(query):
+
+    result = generate_answer_with_sources(query)
+
+    return result["answer"]
 
 
 # Run directly from terminal if required
 if __name__ == "__main__":
+
     query = input("Enter your question: ")
+
+    result = generate_answer_with_sources(query)
+
     print("\nStudyGen Answer:")
-    print(generate_answer(query))
+    print(result["answer"])
+
+    print("\nVerified Sources:")
+
+    for source in result["sources"]:
+        print("Source:", source["source"])
+        print("Page:", source["page"])
