@@ -168,3 +168,49 @@ if st.button("Generate Exam Paper"):
 
     else:
         st.warning("Please enter a topic.")
+
+
+        # Answer Self-Check
+st.divider()
+st.header("📝 Answer Self-Check")
+
+check_question = st.text_input(
+    "Enter the question:",
+    key="check_question"
+)
+
+student_answer = st.text_area(
+    "Write your answer:",
+    key="student_answer"
+)
+
+if st.button("Evaluate My Answer"):
+    if check_question.strip() and student_answer.strip():
+
+        with st.spinner("Checking your answer..."):
+            try:
+                evaluation = generate_answer(
+                    f"""
+                    Evaluate the student's answer using the study material.
+
+                    Question: {check_question}
+
+                    Student's Answer: {student_answer}
+
+                    Provide:
+                    1. Score out of 10
+                    2. What is correct
+                    3. What is missing
+                    4. Suggestions for improvement
+                    5. An improved answer
+                    """
+                )
+
+                st.subheader("Answer Evaluation")
+                st.markdown(evaluation)
+
+            except Exception as e:
+                st.error(f"Error: {e}")
+
+    else:
+        st.warning("Please enter both the question and your answer.")
